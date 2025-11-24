@@ -1,0 +1,17 @@
+{
+  "name": "hackernews",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "vite dev",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "vite": "^7.2.4"
+  }
+}
