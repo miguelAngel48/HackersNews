@@ -49,7 +49,7 @@ async function loadMoreStories() {
                 Score: ${story.score} | 
                 By: <a href="src/user.html?id=${story.by}"> ${story.by}</a> |                                          
                 Date: ${new Date(story.time * 1000).toLocaleString()} | 
-                Comments: <a href="comments.html?id=${story.id}">${story.descendants || 0}</a>
+                Comments: <a href="src/comments.html?id=${story.id}">${story.descendants || 0}</a>
             </p>
         `;
         content.appendChild(storyElement);

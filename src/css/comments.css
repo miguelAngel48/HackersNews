@@ -1,0 +1,66 @@
+
+#comments {
+  margin-top: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+
+.comment {
+  background: #eef2ff; 
+  border: 1px solid #0a3cff;
+  border-left: 6px solid #0a3cff; 
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(10, 60, 255, 0.15);
+ 
+}
+
+
+
+
+
+.comment strong {
+  color: #072cb8; 
+}
+
+
+.comment small {
+  color: #3d60ff; 
+}
+
+
+.comment p {
+  margin: 4px 0;
+  color: #0a1a4d;
+}
+
+
+.comment hr {
+  border: none;
+  border-top: 1px solid #d0d7ff;
+  margin: 8px 0;
+}
+
+
+.comment {
+  position: relative;
+}
+
+
+.comment::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #c3ccff;
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+
+.comment.root::before {
+  display: none;
+}
