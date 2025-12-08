@@ -101,3 +101,53 @@ body{
     width: 100vw;
     height: auto;
 }
+
+/* Tarjeta individual */
+.story {
+  width: 90%;
+  max-width: 650px;
+  background: #ffffff;
+  padding: 1.4rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  margin: 1.2rem auto;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* efecto hover */
+.story:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Título */
+.story h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.story h3 a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #0a3cff;
+  font-weight: 700;
+}
+
+.story h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Info */
+.story p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.story p a {
+  color: #222;
+  font-weight: 600;
+}
+
+.story p a:hover {
+  color: #0a3cff;
+}

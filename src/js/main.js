@@ -8,6 +8,7 @@ let stories = [];
 let page = 0;      
 const perPage = 10;
 
+
 const loadingIndicator = document.createElement('div');
 loadingIndicator.innerText = 'Loading...';
 loadingIndicator.style.textAlign = 'center';
@@ -93,4 +94,5 @@ newsStorys.addEventListener('click', () => {
 });
 
 
-fetchStoryIds();
+fetchStoryIds()
+

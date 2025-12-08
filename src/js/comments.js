@@ -3,64 +3,91 @@ async function fetchItem(id) {
   return res.json();
 }
 
-// Render recursivo
-async function renderComment(id, container, level = 0) {
-  const comment = await fetchItem(id);
-  if (!comment || comment.deleted) return;
 
- 
-  const div = document.createElement('div');
-  div.classList.add('comment');
-  div.style.marginLeft = `${level * 20}px`;  
-    if (level === 0) div.classList.add('root');
+
+async function loadComments(storyId) {
+  const story = await fetchItem(storyId);
+  const container = document.getElementById("comments");
+  container.innerHTML = "";
+
+  if (!story?.kids) {
+    container.innerHTML = "<p>No hay comentarios.</p>";
+    return;
+  }
+
+
+  const parents = await Promise.all(story.kids.map(id => fetchItem(id)));
+
+  parents.forEach(parent => {
+    renderComment(parent, container);
+  });
+}
+
+function renderComment(comment, container) {
+  if (!comment) return;
+
+  const div = document.createElement("div");
+  div.classList.add("comment");
+
+  const date = new Date(comment.time * 1000).toLocaleString();
 
   div.innerHTML = `
-      <p><strong>${comment.by || 'anonymous'}</strong> — 
-      <small>${new Date(comment.time * 1000).toLocaleString()}</small></p>
-      <p>${comment.text || ''}</p>
-      <hr>
+    <p class="comment-meta">
+      👤 <strong>${comment.by || "unknown"}</strong> — ${date}
+    </p>
+    <div class="comment-text">${comment.text || ""}</div>
   `;
 
   container.appendChild(div);
 
-  // Si tiene hijos → render recursivo
-  if (comment.kids && comment.kids.length > 0) {
-    for (const childId of comment.kids) {
-      await renderComment(childId, container, level + 1);
-    }
-  }
+
+  if (!comment.kids || comment.kids.length === 0) return;
+
+
+  const firstChild = document.createElement("div");
+  firstChild.classList.add("child-comment");
+  div.appendChild(firstChild);
+
+  fetchItem(comment.kids[0]).then(firstKidData => {
+    renderComment(firstKidData, firstChild);
+  });
+
   
-}
+  if (comment.kids.length > 1) {
+    const btn = document.createElement("button");
+    btn.innerText = `Mostrar ${comment.kids.length - 1} respuestas más`;
+    btn.classList.add("show-more-btn");
 
-async function loadComments() {
-  const params = new URLSearchParams(window.location.search);
-  const storyId = params.get('id');
+    div.appendChild(btn);
 
-  if (!storyId) {
-    document.getElementById('comments').innerText = 'No story ID provided.';
-    return;
-  }
+    const moreContainer = document.createElement("div");
+    moreContainer.classList.add("more-children");
+    moreContainer.style.display = "none";
+    div.appendChild(moreContainer);
 
-  // Fetch de la story
-  const story = await fetchItem(storyId);
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.innerText = "Cargando...";
 
-  document.getElementById('story').innerHTML = `
-    <h1>${story.title}</h1>
-    <p>By: ${story.by}</p>
-    <p>${story.descendants || 0} comentarios</p>
-    <hr>
-  `;
+     
+      const remainingKids = comment.kids.slice(1);
 
-  const commentsContainer = document.getElementById('comments');
+      const kidsData = await Promise.all(
+        remainingKids.map(id => fetchItem(id))
+      );
 
+      kidsData.forEach(k => renderComment(k, moreContainer));
 
-  if (story.kids) {
-    for (const commentId of story.kids) {
-      await renderComment(commentId, commentsContainer, 0);
-    }
-  } else {
-    commentsContainer.innerHTML = '<p>No comments.</p>';
+      moreContainer.style.display = "block";
+      btn.remove();
+    });
   }
 }
 
-loadComments();
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+loadComments(id);
+let lastCommentState = {};
+
+
