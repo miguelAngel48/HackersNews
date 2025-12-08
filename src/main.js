@@ -4,8 +4,8 @@ const bestNews = document.querySelector('#tab2');
 const newsStorys = document.querySelector('#tab3');
 
 let typeStorys = 'topstories';
-let stories = [];   // IDs de historias cargadas
-let page = 0;       // página actual (cada 10)
+let stories = [];  
+let page = 0;      
 const perPage = 10;
 
 const loadingIndicator = document.createElement('div');
